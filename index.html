@@ -37,14 +37,13 @@ body{
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
 }
-h1,h2,h3,.display{font-family:'Fraunces',serif;}
+h1,h2,h3{font-family:'Fraunces',serif;}
 ::selection{background:var(--gold-2);color:var(--berry-deep);}
 
 img,svg{display:block;max-width:100%;}
 a{text-decoration:none;color:inherit;}
 button{font-family:inherit;border:none;cursor:pointer;background:none;}
 
-/* ---------- Background ambience ---------- */
 .grain{
   position:fixed;inset:0;pointer-events:none;z-index:999;opacity:0.03;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -57,7 +56,6 @@ button{font-family:inherit;border:none;cursor:pointer;background:none;}
 .blob2{width:400px;height:400px;background:var(--blush);bottom:10%;right:-120px;}
 .blob3{width:340px;height:340px;background:var(--mint);top:40%;left:45%;opacity:0.18;}
 
-/* ---------- Nav ---------- */
 .nav{
   position:fixed;top:0;left:0;right:0;z-index:100;
   display:flex;align-items:center;justify-content:space-between;
@@ -125,7 +123,6 @@ button{font-family:inherit;border:none;cursor:pointer;background:none;}
   .nav{padding:13px 5vw;}
 }
 
-/* ---------- Hero ---------- */
 .hero{
   position:relative;min-height:100svh;display:flex;flex-direction:column;
   align-items:center;justify-content:center;text-align:center;
@@ -133,19 +130,12 @@ button{font-family:inherit;border:none;cursor:pointer;background:none;}
 }
 @media(max-width:640px){
   .hero{min-height:auto;padding:96px 6vw 46px;}
-  .hero-stage{height:auto;min-height:120px;padding:10px 0;}
-  .hero-title{font-size:clamp(2rem, 10vw, 3.2rem);line-height:1.15;}
-  .hero-eyebrow{font-size:0.68rem;letter-spacing:0.22em;}
-  .hero-sub{margin-top:14px;font-size:0.92rem;line-height:1.55;}
-  .hero-cta{margin-top:24px;gap:12px;}
-  .btn-primary, .btn-ghost{padding:13px 24px;font-size:0.85rem;}
-  .scroll-cue{display:none;}
+  .hero-stage{min-height:120px;padding:10px 0;}
+  .hero-title{line-height:1.15;}
 }
 @media(max-width:380px){
   .hero{padding:88px 5vw 40px;}
-  .hero-title{font-size:clamp(1.7rem, 11vw, 2.6rem);}
-  .hero-sub{font-size:0.86rem;}
-  .hero-cta{flex-direction:column;align-items:stretch;gap:10px;}
+  .hero-cta{flex-direction:column;align-items:stretch;}
   .btn-primary, .btn-ghost{text-align:center;}
 }
 .hero-stage{
@@ -200,7 +190,6 @@ button{font-family:inherit;border:none;cursor:pointer;background:none;}
 .scroll-cue .line{width:1px;height:34px;background:linear-gradient(var(--berry), transparent);animation:scrollpulse 1.8s ease-in-out infinite;}
 @keyframes scrollpulse{0%,100%{opacity:0.2;}50%{opacity:1;}}
 
-/* ---------- Section shells ---------- */
 section{position:relative;z-index:1;}
 .section-wrap{max-width:1180px;margin:0 auto;padding:120px 6vw;}
 .section-head{text-align:center;max-width:640px;margin:0 auto 60px;}
@@ -211,9 +200,6 @@ section{position:relative;z-index:1;}
 @media(max-width:480px){
   .section-wrap{padding:44px 5.5vw;}
   .section-head{margin:0 auto 28px;}
-  .section-head h2{font-size:clamp(1.5rem,7vw,2rem);}
-  .section-head p{font-size:0.9rem;margin-top:10px;}
-  .eyebrow{font-size:0.66rem;letter-spacing:0.2em;margin-bottom:10px;}
 }
 .eyebrow{
   font-size:0.75rem;font-weight:700;letter-spacing:0.26em;text-transform:uppercase;
@@ -222,12 +208,10 @@ section{position:relative;z-index:1;}
 .section-head h2{font-size:clamp(2rem,4.6vw,3.2rem);color:var(--berry);font-weight:600;line-height:1.15;font-style:italic;}
 .section-head p{margin-top:16px;color:#7a5468;font-size:1.02rem;line-height:1.65;}
 
-/* ---------- About ---------- */
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
 @media(max-width:860px){.about-grid{grid-template-columns:1fr;gap:32px;}}
 @media(max-width:480px){
-  .about-visual .orbit-item{font-size:1.7rem;}
-  .about-visual .center-mark{font-size:1.15rem;padding:0 20px;}
+  .about-visual .center-mark{padding:0 20px;}
 }
 .about-card{
   background:var(--glass);border:1px solid var(--glass-border);backdrop-filter:blur(16px);
@@ -247,7 +231,6 @@ section{position:relative;z-index:1;}
 }
 .about-visual .orbit-item{position:absolute;font-size:2.4rem;filter:drop-shadow(0 6px 12px rgba(0,0,0,0.15));}
 
-/* ---------- Why choose us ---------- */
 .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
 .why-card{
   background:var(--glass);border:1px solid var(--glass-border);backdrop-filter:blur(14px);
@@ -262,7 +245,6 @@ section{position:relative;z-index:1;}
 @media(max-width:900px){.why-grid{grid-template-columns:repeat(2,1fr);}}
 @media(max-width:520px){.why-grid{grid-template-columns:1fr;}}
 
-/* ---------- MENU (sticky plate stage, index_2 style) ---------- */
 .menu-intro{background:linear-gradient(180deg, var(--cream), var(--cream-2));text-align:center;padding-bottom:0 !important;}
 .menu-stage-wrap{
   position:relative;
@@ -318,11 +300,6 @@ section{position:relative;z-index:1;}
   0%{background-position:150% 150%;opacity:0;}
   20%{opacity:1;}
   100%{background-position:-30% -30%;opacity:0;}
-}
-@keyframes swapIn{
-  0%{ transform: scale(0.55) rotate(-14deg); opacity:0; filter:blur(6px); }
-  55%{ transform: scale(1.08) rotate(3deg); opacity:1; filter:blur(0px); }
-  100%{ transform: scale(1) rotate(0deg); opacity:1; filter:blur(0px); }
 }
 .price-tag{
   position:absolute;bottom:2%;right:-4%;z-index:4;
@@ -403,7 +380,6 @@ section{position:relative;z-index:1;}
 .menu-note-outro .cta:active{ transform:scale(0.96); }
 .menu-note-outro .note{margin-top:22px;font-size:12px;color:rgba(255,246,240,0.7);}
 
-/* ---------- QR Section ---------- */
 .qr-section{
   background:linear-gradient(180deg, var(--cream-2) 0%, var(--berry) 14%, var(--berry) 86%, var(--cream-2) 100%);
   color:var(--cream);position:relative;overflow:hidden;
@@ -432,7 +408,6 @@ section{position:relative;z-index:1;}
 .qr-section h3{font-family:'Fraunces',serif;font-size:1.6rem;font-weight:600;font-style:italic;}
 .qr-section p{color:rgba(255,248,242,0.75);max-width:420px;font-size:0.95rem;line-height:1.6;}
 
-/* ---------- Contact ---------- */
 .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
 .contact-card{
   background:var(--glass);border:1px solid var(--glass-border);backdrop-filter:blur(14px);
@@ -455,14 +430,12 @@ section{position:relative;z-index:1;}
 .contact-card a.cbtn:hover{transform:translateY(-2px);}
 @media(max-width:860px){.contact-grid{grid-template-columns:1fr;}}
 
-/* ---------- Footer ---------- */
 footer{
   padding:50px 6vw 34px;text-align:center;color:#8a6478;font-size:0.85rem;
   border-top:1px solid rgba(122,59,87,0.08);
 }
 footer .logo-mark{font-family:'Fraunces',serif;font-style:italic;color:var(--berry);font-weight:600;margin-bottom:10px;font-size:1.1rem;}
 
-/* ---------- Mobile refinements ---------- */
 @media(max-width:640px){
   .about-card{padding:30px 26px;}
   .about-card h3{font-size:1.4rem;}
@@ -497,14 +470,12 @@ footer .logo-mark{font-family:'Fraunces',serif;font-style:italic;color:var(--ber
   .contact-card{padding:24px 18px;}
   .why-card{padding:22px 16px;}
 }
-/* better tap targets + prevent iOS zoom on tap */
 a, button{-webkit-tap-highlight-color:transparent;}
 @supports (padding: max(0px)){
   .nav{padding-left:max(6vw, env(safe-area-inset-left));padding-right:max(6vw, env(safe-area-inset-right));}
   footer{padding-bottom:max(34px, env(safe-area-inset-bottom));}
 }
 
-/* reduced motion */
 @media (prefers-reduced-motion: reduce){
   *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
 }
@@ -519,7 +490,6 @@ a, button{-webkit-tap-highlight-color:transparent;}
   <div class="blob blob3"></div>
 </div>
 
-<!-- NAV -->
 <nav class="nav">
   <div class="logo-mark"><span class="dot"></span>Brijwasi Chat Bhandar</div>
   <ul>
@@ -541,7 +511,6 @@ a, button{-webkit-tap-highlight-color:transparent;}
   <a class="nav-order" href="https://share.google/qTzKsk8J3nyafrvM2" target="_blank" rel="noopener">Order Now</a>
 </div>
 
-<!-- HERO -->
 <header class="hero" id="hero">
   <div class="hero-stage" id="heroStage">
     <h1 class="hero-title" id="heroTitle">Brijwasi Chat Bhandar</h1>
@@ -558,7 +527,6 @@ a, button{-webkit-tap-highlight-color:transparent;}
   </div>
 </header>
 
-<!-- MENU -->
 <section id="menu">
   <div class="menu-intro section-wrap">
     <div class="section-head">
@@ -608,7 +576,6 @@ a, button{-webkit-tap-highlight-color:transparent;}
   </div>
 </section>
 
-<!-- ABOUT -->
 <section id="about">
   <div class="section-wrap">
     <div class="about-grid">
@@ -630,7 +597,6 @@ a, button{-webkit-tap-highlight-color:transparent;}
   </div>
 </section>
 
-<!-- WHY CHOOSE US -->
 <section>
   <div class="section-wrap" style="padding-top:0;">
     <div class="section-head">
@@ -646,7 +612,6 @@ a, button{-webkit-tap-highlight-color:transparent;}
   </div>
 </section>
 
-<!-- QR -->
 <section class="qr-section" id="order">
   <div class="section-wrap qr-inner">
     <span class="eyebrow" style="color:var(--gold-2);">Skip the wait</span>
@@ -658,7 +623,6 @@ a, button{-webkit-tap-highlight-color:transparent;}
   </div>
 </section>
 
-<!-- CONTACT -->
 <section id="contact">
   <div class="section-wrap">
     <div class="section-head">
@@ -700,7 +664,6 @@ gsap.registerPlugin(ScrollTrigger);
 const ORDER_URL = "https://share.google/qTzKsk8J3nyafrvM2";
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ============ MENU DATA ============ */
 const menuItems = [
   {name:"Mix Chat", price:"70", img:"images/mix-chat.jpg", ing:["🌿","🍅","🌶️","🧅"]},
   {name:"Bun Tikki", price:"70", img:"images/bun-tikki.jpg", ing:["🥔","🌿","🍅","🧄"]},
@@ -717,17 +680,14 @@ const menuItems = [
   {name:"Kanji Glass", price:"20", img:"images/kanji-glass.jpg", ing:["🥕","🌶️","🧂","💧"]},
 ];
 
-/* preload dish photos so scroll swaps are instant */
 menuItems.forEach(item => { const im = new Image(); im.src = item.img; });
 
-/* ============ QR CODE ============ */
 (function(){
   const img = document.getElementById('qrImage');
   const encoded = encodeURIComponent(ORDER_URL);
   img.src = `https://api.qrserver.com/v1/create-qr-code/?size=500x500&margin=10&color=4A1F33&bgcolor=FFFFFF&data=${encoded}`;
 })();
 
-/* ============ HERO PARTICLE MERGE ANIMATION ============ */
 const stage = document.getElementById('heroStage');
 const title = document.getElementById('heroTitle');
 const particleEmojis = ['🫓','✨','💗','⭐','🌶️','💫','🍋','🥣'];
@@ -781,12 +741,10 @@ if(reduceMotion){
   runHeroIntro();
 }
 
-/* ambient floating blobs */
 gsap.to('.blob1', {y:30, x:20, duration:8, repeat:-1, yoyo:true, ease:'sine.inOut'});
 gsap.to('.blob2', {y:-25, x:-15, duration:9, repeat:-1, yoyo:true, ease:'sine.inOut'});
 gsap.to('.blob3', {y:20, x:-20, duration:7, repeat:-1, yoyo:true, ease:'sine.inOut'});
 
-/* ============ GENERAL SCROLL REVEALS ============ */
 const revealTargets = ['.about-visual', '.about-card', '.why-card', '.qr-card', '.contact-card'];
 revealTargets.forEach(sel => {
   gsap.utils.toArray(sel).forEach((el, i) => {
@@ -802,7 +760,6 @@ gsap.utils.toArray('.section-head').forEach(el=>{
   gsap.fromTo(el, {opacity:0, y:28}, {opacity:1, y:0, duration:0.9, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 85%'}});
 });
 
-/* nav shrink on scroll */
 ScrollTrigger.create({
   start: 60,
   end: 99999,
@@ -813,10 +770,8 @@ ScrollTrigger.create({
   }
 });
 
-/* ============ MENU STICKY PLATE STAGE ============ */
 document.getElementById("tagCart").href = ORDER_URL;
 
-const menuStageWrap = document.getElementById("menuStageWrap");
 const menuTriggersEl = document.getElementById("menuTriggers");
 const menuDotsEl = document.getElementById("progressDots");
 
@@ -905,7 +860,6 @@ function scrollMenuBy(dir){
 document.getElementById("prevBtn").addEventListener("click", () => scrollMenuBy(-1));
 document.getElementById("nextBtn").addEventListener("click", () => scrollMenuBy(1));
 
-/* ============ MOBILE NAV MENU ============ */
 const navBurger = document.getElementById("navBurger");
 const navMobileMenu = document.getElementById("navMobileMenu");
 const navScrim = document.getElementById("navScrim");
@@ -924,7 +878,6 @@ navBurger.addEventListener("click", () => {
 navScrim.addEventListener("click", closeNavMenu);
 navMobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", closeNavMenu));
 
-/* ============ BUTTON MICRO-INTERACTIONS ============ */
 document.querySelectorAll(".btn-primary, .btn-ghost, .cbtn, .cta, .nav-order").forEach(btn => {
   btn.addEventListener("mouseenter", () => gsap.to(btn, {scale:1.05, duration:0.3, ease:"power2.out"}));
   btn.addEventListener("mouseleave", () => gsap.to(btn, {scale:1, duration:0.4, ease:"power2.out"}));
@@ -932,7 +885,6 @@ document.querySelectorAll(".btn-primary, .btn-ghost, .cbtn, .cta, .nav-order").f
   btn.addEventListener("mouseup", () => gsap.to(btn, {scale:1.05, duration:0.2, ease:"power2.out"}));
 });
 
-/* ============ ABOUT ORBIT: gentle float + spin ============ */
 if(!reduceMotion){
   gsap.utils.toArray('.orbit-item').forEach((el, i) => {
     gsap.to(el, {
@@ -946,7 +898,6 @@ if(!reduceMotion){
   });
 }
 
-/* ============ MENU STAGE PARALLAX ON MOUSE (desktop) ============ */
 const menuStageEl = document.querySelector(".menu-stage");
 if(menuStageEl && window.matchMedia("(hover:hover) and (pointer:fine)").matches && !reduceMotion){
   menuStageEl.addEventListener("mousemove", (e) => {
@@ -962,7 +913,6 @@ if(menuStageEl && window.matchMedia("(hover:hover) and (pointer:fine)").matches 
   });
 }
 
-/* ============ CARD TILT ON HOVER (desktop only) ============ */
 if(window.matchMedia("(hover:hover) and (pointer:fine)").matches && !reduceMotion){
   document.querySelectorAll('.why-card, .contact-card, .about-card').forEach(card => {
     card.addEventListener('mousemove', (e) => {
@@ -977,7 +927,6 @@ if(window.matchMedia("(hover:hover) and (pointer:fine)").matches && !reduceMotio
   });
 }
 
-/* ============ HERO ENTRANCE POLISH: blobs settle in ============ */
 if(!reduceMotion){
   gsap.from('.blob1', {scale:0.6, opacity:0, duration:1.6, ease:"power3.out"});
   gsap.from('.blob2', {scale:0.6, opacity:0, duration:1.6, delay:0.15, ease:"power3.out"});
